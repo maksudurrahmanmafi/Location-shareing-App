@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "298780631145",
+    "project_id": "job-3-location-mangement",
+    "storage_bucket": "job-3-location-mangement.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298780631145:android:11620955658c9371c6c2f8",
+        "android_client_info": {
+          "package_name": "com.example.job3locationmangement"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtvBeXepvUVRXdIf1Q_i-7gdU1HhrAzTY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:298780631145:android:882aacab1c3a5b86c6c2f8",
+        "android_client_info": {
+          "package_name": "com.example.map"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDtvBeXepvUVRXdIf1Q_i-7gdU1HhrAzTY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

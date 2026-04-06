@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.YourProjectName" parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">#FFFFFF</item> <item name="colorAccent">#FFFFFF</item>
+        <item name="colorControlActivated">#FFFFFF</item>
+
+    </style>
+</resources>
