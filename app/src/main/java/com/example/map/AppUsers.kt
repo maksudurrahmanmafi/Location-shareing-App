@@ -6,6 +6,4 @@ data class AppUsers(
     val username: String = "",
     val latitude: Double? = null,
     val longitude: Double? = null
-) {
-    constructor() : this("", "", "", null, null)
-}
+)

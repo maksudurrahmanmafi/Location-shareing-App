@@ -17,8 +17,7 @@ class LogIn : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
-        // --- AUTO-LOGIN CHECK ---
-        // If user is already logged in, skip the login screen
+
         val currentUser = auth.currentUser
         if (currentUser != null) {
             startActivity(Intent(this, HomeScreen::class.java))
