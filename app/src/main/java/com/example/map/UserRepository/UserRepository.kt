@@ -1,32 +1,63 @@
 package com.example.map.UserRepository
 
+import com.example.map.AppUsers
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
 
 class UserRepository {
 
+
+    private val db = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
 
-    fun registerUser(email: String, password: String, callback: (Boolean, String?) -> Unit) {
 
+    fun registerUser(email: String, password: String, onComplete: (Boolean, String?) -> Unit) {
         auth.createUserWithEmailAndPassword(email, password)
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    callback(true, "Registration Successful ✅")
-                } else {
-                    callback(false, task.exception?.message)
-                }
+            .addOnSuccessListener { result ->
+                val userId = result.user?.uid ?: return@addOnSuccessListener
+                val userName = email.substringBefore("@")
+                val user = AppUsers(
+                    userId = userId,
+                    username = userName,
+                    email = email
+                )
+                db.collection("users").document(userId).set(user)
+                    .addOnSuccessListener {
+                        onComplete(true, null)
+                    }
+                    .addOnFailureListener { e ->
+                        onComplete(false, e.message)
+                    }
+            }
+            .addOnFailureListener { e ->
+                onComplete(false, e.message)
             }
     }
 
-    fun loginUser(email: String, password: String, callback: (Boolean, String?) -> Unit) {
-
+    fun loginUser(email: String, password: String, onComplete: (Boolean, String?) -> Unit) {
         auth.signInWithEmailAndPassword(email, password)
-            .addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    callback(true, "Login Successful ✅")
-                } else {
-                    callback(false, task.exception?.message)
-                }
+            .addOnSuccessListener { result ->
+                onComplete(true, null)
             }
+            .addOnFailureListener { e ->
+                onComplete(false, e.message)
+            }
+
+
     }
+    fun getFriends(onComplete: (List<AppUsers>) -> Unit){
+
+        db.collection("users").get()
+            .addOnSuccessListener {
+                val friends = it.documents.mapNotNull { doc ->
+                    doc.toObject(AppUsers::class.java)
+                }
+                onComplete(friends)
+            }.addOnFailureListener { e ->
+                onComplete(emptyList())
+            }
+
+    }
+
+    fun currentUserId(): String? = auth.currentUser?.uid
 }
